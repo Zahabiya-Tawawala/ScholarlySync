@@ -15,6 +15,8 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
+  Divider,
+  Link as MuiLink,
   Stack,
   TextField,
   Typography,
@@ -89,6 +91,45 @@ const ProfessorProjectCard = ({ project }) => {
               sx={{ display: "block", mt: 2 }}
             >
               Due {project.dueDate}
+            </Typography>
+          )}
+          <Divider sx={{ my: 2 }} />
+          <Stack
+            direction="row"
+            justifyContent="space-between"
+            alignItems="center"
+            spacing={1}
+          >
+            <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+              Submission status
+            </Typography>
+            <Chip
+              label={project.submission ? "Submitted" : "Not submitted"}
+              size="small"
+              color={project.submission ? "success" : "default"}
+            />
+          </Stack>
+          {project.submission ? (
+            <Stack spacing={0.5} sx={{ mt: 1 }}>
+              <Typography variant="body2">
+                File: {project.submission.fileName}
+              </Typography>
+              <Typography variant="caption" color="text.secondary">
+                Submitted{" "}
+                {new Date(project.submission.submittedAt).toLocaleString()}
+              </Typography>
+              <MuiLink
+                href={project.submission.fileData}
+                download={project.submission.fileName}
+                variant="body2"
+                sx={{ overflowWrap: "anywhere" }}
+              >
+                Download submitted file
+              </MuiLink>
+            </Stack>
+          ) : (
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+              No submission has been made for this project.
             </Typography>
           )}
         </CardContent>
@@ -219,6 +260,13 @@ ProfessorProjectCard.propTypes = {
     description: PropTypes.string.isRequired,
     requirements: PropTypes.string,
     dueDate: PropTypes.string,
+    submission: PropTypes.shape({
+      fileName: PropTypes.string.isRequired,
+      fileType: PropTypes.string.isRequired,
+      fileSize: PropTypes.number.isRequired,
+      fileData: PropTypes.string.isRequired,
+      submittedAt: PropTypes.string.isRequired,
+    }),
   }).isRequired,
 };
 
