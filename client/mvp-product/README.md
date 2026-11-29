@@ -30,6 +30,35 @@ Vite prints a local URL when the development server starts.
 | `npm run lint` | Run ESLint across the client. |
 | `npm run deploy` | Build and publish `dist/` with `gh-pages`. |
 
+## Source structure
+
+```text
+src/
+|-- App.jsx                 # App theme, shared Firebase project state, and routes
+|-- main.jsx                # React entry point
+|-- App.css
+|-- index.css
+|-- assets/
+|   `-- react.svg
+|-- components/
+|   |-- Dashboard.jsx
+|   |-- Layout.jsx
+|   |-- Navbar.jsx
+|   |-- Sidebar.jsx
+|   |-- ProjectsContext.jsx
+|   |-- ProjectAssessment.jsx
+|   |-- StudentAssessment.jsx
+|   |-- ProfessorDashboard.jsx
+|   |-- ProfessorProjects.jsx
+|   |-- ProfessorProjectCard.jsx
+|   |-- ProfessorLayout.jsx
+|   `-- ProfessorAssessment.jsx
+|-- firebase/
+|   `-- firebase.js
+`-- services/
+    `-- projectsService.js
+```
+
 ## Firebase configuration
 
 The Firebase app and Realtime Database connection are initialized in `src/firebase/firebase.js`. Configure that file with the Firebase web app settings and database URL for the environment you want to use.
@@ -70,4 +99,4 @@ Configure Realtime Database rules to allow the reads and writes needed by your e
 - `src/components/ProfessorProjectCard.jsx` shows professor actions and the current submission status/file.
 - The old student card used a localhost API endpoint; the current student project flow uses the shared Firebase project list instead.
 
-The assessment and progress-tracker pages are currently placeholders, and some dashboard chart/profile content is sample data.
+The assessment page is a placeholder; a dedicated progress-tracker page is not currently included. Some dashboard chart/profile content is sample data.

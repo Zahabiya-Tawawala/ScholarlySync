@@ -24,6 +24,64 @@ This repository currently contains the client-side MVP. It does not include a se
 
 Both portals use Firebase Realtime Database through a shared project context and service layer. Project changes and submission updates appear in both views through a real-time subscription.
 
+## Project structure
+
+```text
+ScholarlySync/
+|-- README.md
+`-- client/
+    `-- mvp-product/
+        |-- README.md
+        |-- package.json
+        |-- package-lock.json
+        |-- index.html
+        |-- vite.config.js
+        |-- vercel.json
+        |-- eslint.config.js
+        |-- tailwind.config.js
+        |-- public/
+        |   `-- vite.svg
+        `-- src/
+            |-- App.jsx
+            |-- App.css
+            |-- index.css
+            |-- main.jsx
+            |-- assets/
+            |   `-- react.svg
+            |-- components/
+            |   |-- Dashboard.jsx
+            |   |-- Layout.jsx
+            |   |-- Navbar.jsx
+            |   |-- Sidebar.jsx
+            |   |-- ProjectsContext.jsx
+            |   |-- ProjectAssessment.jsx
+            |   |-- StudentAssessment.jsx
+            |   |-- ProfessorDashboard.jsx
+            |   |-- ProfessorProjects.jsx
+            |   |-- ProfessorProjectCard.jsx
+            |   |-- ProfessorLayout.jsx
+            |   `-- ProfessorAssessment.jsx
+            |-- firebase/
+            |   `-- firebase.js
+            `-- services/
+                `-- projectsService.js
+```
+
+Generated folders such as `node_modules/` and `dist/`, and local configuration files, are intentionally omitted.
+
+### What the folders contain
+
+| Folder | What it stores |
+| --- | --- |
+| `client/` | The frontend application. |
+| `client/mvp-product/` | The React/Vite app, its npm dependencies and scripts, and deployment/build configuration. |
+| `client/mvp-product/public/` | Static files served directly by Vite, such as the site icon. |
+| `client/mvp-product/src/` | The app's React code, styles, Firebase setup, and project services. |
+| `client/mvp-product/src/assets/` | Images and other assets imported by the app. |
+| `client/mvp-product/src/components/` | Student and professor pages, navigation, layouts, project cards, and shared project context. |
+| `client/mvp-product/src/firebase/` | Firebase app and Realtime Database initialization. |
+| `client/mvp-product/src/services/` | Firebase project operations, data normalization, and demo submission handling. |
+
 ## Technologies
 
 - **React 18** for the user interface.
@@ -56,7 +114,7 @@ Set the Firebase web app configuration and Realtime Database URL in `client/mvp-
 
 - The no-auth demo stores one shared submission per project. It does not identify separate students or provide per-student submission records.
 - Files are stored in Realtime Database and limited to 2 MB. This approach is for a small demo, not production-scale file storage.
-- The assessment and progress-tracker pages are placeholders; grading and feedback are not implemented.
+- The assessment page is a placeholder; grading and feedback are not implemented. A dedicated progress-tracker page is not currently included.
 - Some dashboard profile and chart data is static sample content.
 
 For frontend-specific setup and scripts, see the [client README](client/mvp-product/README.md).
