@@ -69,7 +69,7 @@ const ProjectAssessment = () => {
     } catch (error) {
       console.error("Unable to submit project:", error);
       setSubmissionError(
-        error.message || "Unable to submit your project. Please try again.",
+        error.message || "Unable to submit your project. Please try again."
       );
     } finally {
       setSubmitting(false);
@@ -104,7 +104,9 @@ const ProjectAssessment = () => {
                           {project.title}
                         </Typography>
                         <Chip
-                          label={project.submission ? "Submitted" : "Not submitted"}
+                          label={
+                            project.submission ? "Submitted" : "Not submitted"
+                          }
                           size="small"
                           color={project.submission ? "success" : "default"}
                         />
@@ -151,7 +153,9 @@ const ProjectAssessment = () => {
                           setSubmissionError("");
                         }}
                       >
-                        {project.submission ? "Edit submission" : "Submit project"}
+                        {project.submission
+                          ? "Edit submission"
+                          : "Submit project"}
                       </Button>
                     </CardActions>
                   </Card>
@@ -191,11 +195,7 @@ const ProjectAssessment = () => {
               This demo stores the file with the project. Maximum file size: 2
               MB.
             </Alert>
-            <Button
-              component="label"
-              variant="outlined"
-              disabled={submitting}
-            >
+            <Button component="label" variant="outlined" disabled={submitting}>
               Choose file
               <input hidden type="file" onChange={handleFileChange} />
             </Button>
@@ -219,8 +219,8 @@ const ProjectAssessment = () => {
             {submitting
               ? "Saving..."
               : selectedProject?.submission
-                ? "Replace submission"
-                : "Submit"}
+              ? "Replace submission"
+              : "Submit"}
           </Button>
         </DialogActions>
       </Dialog>

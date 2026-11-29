@@ -2,8 +2,6 @@ import { Card, Typography, Button, Avatar } from "@mui/material";
 import Grid from "@mui/material/Grid2";
 import { PieChart } from "@mui/x-charts/PieChart";
 import { LineChart } from "@mui/x-charts/LineChart";
-// import { Line, Bar } from "react-chartjs-2";
-// import { Doughnut } from "react-chartjs-2";
 
 // Dashboard widgets currently use sample profile and chart data.
 const Dashboard = () => {
@@ -130,30 +128,3 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
-
-// <Box
-//   sx={{
-//     display: "flex",
-//     justifyContent: "flex-start",
-//     alignItems: "center", // Ensures vertical alignment
-//     flexWrap: "wrap", // Allows content to wrap on smaller screens
-//     padding: 2,
-//   }}
-// >
-//   <Avatar
-//     alt="Profile picture of Itachi Uchiha"
-//     src="http://images4.fanpop.com/image/photos/22500000/Itachi-itachi-uchiha-22583403-1280-800.jpg"
-//     sx={avatarStyle}
-//   />
-//   <Box sx={infoBoxStyle}>
-//     <Typography variant="h5" gutterBottom>
-//       Name: Itachi Uchiha
-//     </Typography>
-//     <Typography variant="h5" gutterBottom>
-//       Age: 21
-//     </Typography>
-//     <Typography variant="h5" gutterBottom>
-//       Occupation: Ninja
-//     </Typography>
-//   </Box>
-// </Box>

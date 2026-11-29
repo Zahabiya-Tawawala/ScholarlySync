@@ -8,7 +8,6 @@ import {
 } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { Alert, Snackbar } from "@mui/material";
-import ProgressTracker from "./components/ProgressTracker";
 import ProjectAssessment from "./components/ProjectAssessment";
 import StudentAssessment from "./components/StudentAssessment";
 import Dashboard from "./components/Dashboard";
@@ -143,7 +142,6 @@ function ProfessorPortal() {
               /> */}
               <Route path="projects" element={<ProjectAssessment />} />
               <Route path="assessment" element={<StudentAssessment />} />
-              <Route path="progress-tracker" element={<ProgressTracker />} />
             </Route>
             <Route
               path="ProjectAssessment"

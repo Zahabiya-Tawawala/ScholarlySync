@@ -1,37 +1,62 @@
-# Scholarly Sync
+# ScholarlySync
 
-## 📌 Overview
-Scholarly Sync is a web platform designed to streamline the management of student projects, making submissions easier for students and reviews more efficient for educators. By integrating GitHub and video submissions, it ensures a structured and transparent workflow for academic collaboration.
+ScholarlySync is a web app prototype for sharing course projects between professors and students. Professors publish project briefs in the professor portal; students view the same Firebase-backed projects and can submit a file. Professors can see the submission status and download or replace the submitted file from the project card.
 
-## 🚀 Features
+This repository currently contains the client-side MVP. It does not include a separate Node/Express API, MySQL database, or authentication system.
 
-### 🔹 For Educators
-- Easily **post projects** and define submission criteria.
-- Manage student submissions from a **centralized dashboard**.
-- Review GitHub repositories and video links directly from the platform.
-- Provide **grades and feedback** efficiently.
+## Features
 
-### 🔹 For Students
-- Submit projects via **GitHub repo** and **video link**.
-- Track progress and receive real-time updates on submissions.
-- View grades and feedback from educators.
+### Professor portal
 
-## 🔜 Upcoming Features
-- **Educator Panel**: Professors will be able to update project requirements, grade submissions, and provide direct feedback.
-- **Student Dashboard Enhancements**: Improved UI for tracking progress and receiving notifications.
+- Create, edit, and delete project briefs.
+- Add a course, description, requirements, and optional due date.
+- See a live list of published projects.
+- Check whether a project has a demo submission and download its file.
 
-## 🛠️ Tech Stack
-- **Frontend**: React.js
-- **Backend**: Node.js, Express.js
-- **Database**: MySQL via xampp
-- **Authentication**: JWT
+### Student portal
 
-## 🔗 Project Links
-- **GitHub Repo**: [https://github.com/Zahabiya-Tawawala/ScholarlySync](https://github.com/Zahabiya-Tawawala/ScholarlySync)
-- **Live Demo**: [[scholarly-sync.vercel.app](https://scholarly-sync.vercel.app/)]
+- View projects published by professors.
+- Submit a file from a dialog that requires a selected file before submission.
+- Replace a submitted file if the wrong file was selected.
+- See the current submission status on each project card.
 
-## 📧 Contact
-For any questions or feedback, feel free to reach out!
+### Shared project data
 
----
-Let's make academic project management more efficient! 🚀
+Both portals use Firebase Realtime Database through a shared project context and service layer. Project changes and submission updates appear in both views through a real-time subscription.
+
+## Technologies
+
+- **React 18** for the user interface.
+- **Vite 6** for local development and production builds.
+- **React Router 7** for student and professor routes.
+- **Firebase Realtime Database** for projects and demo submission records.
+- **Material UI 6** and **Material UI X Charts** for components and charts.
+- **Bootstrap 5** for the existing responsive styling dependency.
+- **ESLint 9** for linting.
+
+## Run locally
+
+The app and its npm scripts are in [`client/mvp-product`](client/mvp-product/README.md):
+
+```powershell
+cd client/mvp-product
+npm install
+npm run dev
+```
+
+Set the Firebase web app configuration and Realtime Database URL in `client/mvp-product/src/firebase/firebase.js`. Configure Realtime Database rules for your intended environment before deployment.
+
+## Problems encountered and solutions
+
+1. **The student page was tied to a legacy card that called a localhost API.** That component expected `/api/projectCards` and a submission endpoint that are not part of the current Firebase-based MVP. Removing the stale import and rendering the Firebase project list in the student Projects view eliminated the broken default-export dependency and disconnected API calls.
+2. **Professor and student project views needed to stay in sync.** Both portals now consume the same project list from `ProjectsContext`, backed by a Firebase Realtime Database subscription.
+3. **The submission demo needed to work without student authentication or Firebase Storage setup.** The selected file is saved as a data URL in the project’s Realtime Database record. The demo limits files to 2 MB, and the professor card links to the stored file. A Firebase transaction updates only the submission field while preserving the project fields, and allows a student to replace the demo submission.
+
+## Current limitations
+
+- The no-auth demo stores one shared submission per project. It does not identify separate students or provide per-student submission records.
+- Files are stored in Realtime Database and limited to 2 MB. This approach is for a small demo, not production-scale file storage.
+- The assessment and progress-tracker pages are placeholders; grading and feedback are not implemented.
+- Some dashboard profile and chart data is static sample content.
+
+For frontend-specific setup and scripts, see the [client README](client/mvp-product/README.md).

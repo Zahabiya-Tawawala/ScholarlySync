@@ -28,7 +28,11 @@ const menuItems = [
     path: "/student",
   },
   { icon: <DescriptionIcon />, label: "Projects", path: "/student/projects" },
-  { icon: <AssessmentIcon />, label: "Assessment", path: "/student/assessment" },
+  {
+    icon: <AssessmentIcon />,
+    label: "Assessment",
+    path: "/student/assessment",
+  },
 ];
 
 const Sidebar = ({ isOpen, isMobile, onClose }) => {
@@ -69,18 +73,6 @@ const Sidebar = ({ isOpen, isMobile, onClose }) => {
           </ListItem>
         ))}
       </List>
-
-      <Box sx={{ mt: "auto" }}>
-        <Divider />
-        <ListItem disablePadding>
-          <ListItemButton>
-            <ListItemIcon>
-              <LogoutIcon sx={{ color: "white" }} />
-            </ListItemIcon>
-            <ListItemText primary="Logout" sx={{ color: "white" }} />
-          </ListItemButton>
-        </ListItem>
-      </Box>
     </Drawer>
   );
 };
