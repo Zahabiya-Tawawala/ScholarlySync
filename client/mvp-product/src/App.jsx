@@ -42,6 +42,7 @@ const theme = createTheme({
   },
 });
 
+// Wrap student routes with their shared navigation and responsive content area.
 function StudentPortal() {
   const isMobile = useMediaQuery("(max-width: 899px)");
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -69,6 +70,7 @@ function StudentPortal() {
   );
 }
 
+// Subscribe once to Firebase projects and share project data/actions with both portals.
 function ProfessorPortal() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);

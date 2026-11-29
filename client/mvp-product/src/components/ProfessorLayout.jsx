@@ -27,6 +27,7 @@ import {
 
 const drawerWidth = 280;
 
+// Each item maps a professor navigation label to its route and icon.
 const navigationItems = [
   {
     label: "Dashboard",

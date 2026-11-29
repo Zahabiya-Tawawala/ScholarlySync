@@ -1,5 +1,6 @@
 import { Box } from '@mui/material';
 
+// Offset page content when the desktop sidebar is open; mobile drawers overlay it.
 const Layout = ({ children, sidebarOpen, isMobile }) => {
   return (
     <Box

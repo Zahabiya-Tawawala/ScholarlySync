@@ -9,6 +9,7 @@ import {
 } from "@mui/material";
 import { Menu as MenuIcon, School as SchoolIcon } from "@mui/icons-material";
 
+// Shared top bar for the student portal, including the sidebar toggle and role label.
 const Navbar = ({ toggleSidebar }) => {
   return (
     <AppBar

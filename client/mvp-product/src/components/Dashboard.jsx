@@ -5,6 +5,7 @@ import { LineChart } from "@mui/x-charts/LineChart";
 // import { Line, Bar } from "react-chartjs-2";
 // import { Doughnut } from "react-chartjs-2";
 
+// Dashboard widgets currently use sample profile and chart data.
 const Dashboard = () => {
   return (
     <>

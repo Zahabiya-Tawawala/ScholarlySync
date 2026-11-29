@@ -10,8 +10,10 @@ import {
 import { database } from "../firebase/firebase";
 
 const projectsPath = "projects";
+// Keep demo file payloads small because the file data is stored in Realtime Database.
 export const MAX_DEMO_SUBMISSION_BYTES = 2 * 1024 * 1024;
 
+// Convert a browser File into a serializable value that can be stored in Firebase.
 const readFileAsDataUrl = (file) =>
   new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -143,6 +145,7 @@ export const submitDemoProject = async (projectId, file) => {
     submittedAt: new Date().toISOString(),
   };
   const projectRef = ref(database, `${projectsPath}/${projectId}`);
+  // Replace the previous demo submission atomically without overwriting project edits.
   const result = await runTransaction(projectRef, (currentProject) => {
     if (
       !currentProject ||

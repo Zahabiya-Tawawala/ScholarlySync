@@ -1,4 +1,4 @@
-// components/Sidebar.jsx
+// Student navigation items and responsive drawer behavior.
 import { Link } from "react-router-dom";
 import {
   Drawer,
@@ -19,6 +19,7 @@ import {
 
 const drawerWidth = 300;
 
+// Keep route paths and their displayed labels/icons together for menu rendering.
 const menuItems = [
   {
     icon: <DashboardIcon />,

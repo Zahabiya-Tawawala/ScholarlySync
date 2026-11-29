@@ -15,4 +15,5 @@ const firebaseConfig = {
 // Reuse the app instance during development reloads.
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 
+// Export the shared Realtime Database connection used by project services.
 export const database = getDatabase(app);

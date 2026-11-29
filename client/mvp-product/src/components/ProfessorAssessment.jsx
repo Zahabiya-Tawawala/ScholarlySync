@@ -10,6 +10,7 @@ import {
   Typography,
 } from "@mui/material";
 
+// Placeholder for grading; uploaded demo files are currently shown on project cards.
 const ProfessorAssessment = () => {
   return (
     <Box sx={{ maxWidth: 1000, mx: "auto" }}>

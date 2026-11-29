@@ -28,6 +28,7 @@ const emptyProject = {
   dueDate: "",
 };
 
+// Handles project creation and shows the professor's live published-project list.
 const ProfessorDashboard = () => {
   const { projects, loading, createProject } = useProjects();
   const [form, setForm] = useState(emptyProject);
@@ -47,6 +48,7 @@ const ProfessorDashboard = () => {
       return;
     }
 
+    // Reset only after Firebase confirms the project was saved.
     setForm(emptyProject);
     setShowSuccess(true);
   };

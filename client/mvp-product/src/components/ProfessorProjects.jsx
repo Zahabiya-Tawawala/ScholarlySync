@@ -16,6 +16,7 @@ import {
 import { useProjects } from "./ProjectsContext";
 import ProfessorProjectCard from "./ProfessorProjectCard";
 
+// Lists the live project collection using the same editable cards as the dashboard.
 const ProfessorProjects = () => {
   const { projects, loading } = useProjects();
 

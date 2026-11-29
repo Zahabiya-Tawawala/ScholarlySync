@@ -1,3 +1,4 @@
+/* Keep the application root full-height and usable on narrow screens. */
 html,
 body,
 #root {

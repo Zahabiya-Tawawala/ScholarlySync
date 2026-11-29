@@ -31,6 +31,7 @@ const ProjectAssessment = () => {
   const [submissionError, setSubmissionError] = useState("");
   const [showSuccess, setShowSuccess] = useState(false);
 
+  // Keep the dialog open while saving so the selected file cannot be lost.
   const closeSubmissionDialog = () => {
     if (submitting) {
       return;
@@ -60,6 +61,7 @@ const ProjectAssessment = () => {
     setSubmitting(true);
     setSubmissionError("");
     try {
+      // The service saves the file and timestamp on the shared Firebase project.
       await submitDemoProject(selectedProject.id, selectedFile);
       setSelectedProject(null);
       setSelectedFile(null);

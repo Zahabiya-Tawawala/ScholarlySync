@@ -8,6 +8,7 @@ import {
   Typography,
 } from "@mui/material";
 
+// Placeholder for assessment results until grading and feedback are connected.
 const StudentAssessment = () => (
   <Box sx={{ maxWidth: 1000, mx: "auto" }}>
     <Typography variant="h4" sx={{ fontWeight: 800, mb: 0.5 }}>

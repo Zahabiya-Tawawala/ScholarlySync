@@ -23,6 +23,7 @@ import {
 } from "@mui/material";
 import { useProjects } from "./ProjectsContext";
 
+// Displays a published project, its demo submission, and professor edit/delete actions.
 const ProfessorProjectCard = ({ project }) => {
   const { updateProject, deleteProject } = useProjects();
   const [editOpen, setEditOpen] = useState(false);
