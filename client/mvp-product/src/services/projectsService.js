@@ -147,8 +147,7 @@ export const submitDemoProject = async (projectId, file) => {
     if (
       !currentProject ||
       typeof currentProject !== "object" ||
-      Array.isArray(currentProject) ||
-      currentProject.submission
+      Array.isArray(currentProject)
     ) {
       return undefined;
     }
@@ -157,7 +156,7 @@ export const submitDemoProject = async (projectId, file) => {
   });
 
   if (!result.committed) {
-    throw new Error("This project has already been submitted or is unavailable.");
+    throw new Error("This project is no longer available.");
   }
 
   return submission;

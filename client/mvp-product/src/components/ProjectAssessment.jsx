@@ -143,14 +143,13 @@ const ProjectAssessment = () => {
                       <Button
                         variant="contained"
                         fullWidth
-                        disabled={Boolean(project.submission)}
                         onClick={() => {
                           setSelectedProject(project);
                           setSelectedFile(null);
                           setSubmissionError("");
                         }}
                       >
-                        {project.submission ? "Submitted" : "Submit project"}
+                        {project.submission ? "Edit submission" : "Submit project"}
                       </Button>
                     </CardActions>
                   </Card>
@@ -166,13 +165,26 @@ const ProjectAssessment = () => {
         fullWidth
         maxWidth="sm"
       >
-        <DialogTitle>Submit project</DialogTitle>
+        <DialogTitle>
+          {selectedProject?.submission ? "Edit submission" : "Submit project"}
+        </DialogTitle>
         <DialogContent>
           <Stack spacing={2} sx={{ pt: 1 }}>
             <Typography>
-              Upload a file for <strong>{selectedProject?.title}</strong> before
-              submitting.
+              {selectedProject?.submission
+                ? "Choose a replacement file for "
+                : "Upload a file for "}
+              <strong>{selectedProject?.title}</strong>{" "}
+              {selectedProject?.submission
+                ? "to update your submission."
+                : "before submitting."}
             </Typography>
+            {selectedProject?.submission && (
+              <Alert severity="warning">
+                The current file, {selectedProject.submission.fileName}, will be
+                replaced when you save the new submission.
+              </Alert>
+            )}
             <Alert severity="info">
               This demo stores the file with the project. Maximum file size: 2
               MB.
@@ -202,7 +214,11 @@ const ProjectAssessment = () => {
             variant="contained"
             disabled={!selectedFile || submitting}
           >
-            {submitting ? "Uploading..." : "Submit"}
+            {submitting
+              ? "Saving..."
+              : selectedProject?.submission
+                ? "Replace submission"
+                : "Submit"}
           </Button>
         </DialogActions>
       </Dialog>
@@ -216,7 +232,7 @@ const ProjectAssessment = () => {
           variant="filled"
           onClose={() => setShowSuccess(false)}
         >
-          Project submitted successfully.
+          Project submission saved successfully.
         </Alert>
       </Snackbar>
     </Box>
